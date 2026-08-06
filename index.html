@@ -438,7 +438,7 @@
 
   <div class="intro-block">
     <p class="section-title">Your Address</p>
-    <p class="intro-text" style="margin-bottom: 1.5rem;">So we can send you your formal invitation, please share your postal address with us below.</p>
+    <p class="intro-text" style="margin-bottom: 1.5rem;">So we can send your formal invitation, please share your postal address with us below.</p>
 
     <form id="address-form">
       <div class="form-row">
@@ -602,4 +602,39 @@
   Archie &amp; Georgie &nbsp;·&nbsp; 2027
 </footer>
 <div class="h-strip"></div>
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby8XpEGVTJhBFKWDyV2rLaAViTPPMIvbEeFB61WHhTBkwafea-GTpfa05AucL3uxYtDyg/exec';
+
+  document.getElementById('address-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    const msg = document.getElementById('form-msg');
+    const name = document.getElementById('name').value.trim();
+    const address = document.getElementById('address').value.trim();
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    msg.style.display = 'none';
+    msg.className = '';
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, address })
+      });
+      msg.textContent = 'Thank you! We\'ve received your address.';
+      msg.style.display = 'block';
+      document.getElementById('address-form').reset();
+      btn.textContent = 'Sent ✓';
+    } catch (err) {
+      msg.textContent = 'Something went wrong — please try again or email us at ayrtonknoxwedding@gmail.com';
+      msg.className = 'error';
+      msg.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Send address';
+    }
+  });
+</script>
 </body>
